@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biofilm Check</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Prompt:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <section id="menu-page" class="page active">
+        <div class="container">
+            <h1 class="main-title">Biofilm Check</h1>
+            <p id="sub-title" class="sub-title">แผ่นฟิล์มไคโตซานผสมสารสกัดแอนโทไซยานินจากข้าวเหนียวดำเพื่อการตรวจสอบระดับความเน่าเสียและคุณค่าทางโภชนาการของอาหารทะเล</p>
+            
+            <div class="language-selector">
+                <select id="lang-select">
+                    <option value="th">ไทย</option>
+                    <option value="zh">中文</option>
+                    <option value="en-us">English (US)</option>
+                    <option value="en-uk">English (UK)</option>
+                    <option value="ja">日本語</option>
+                    <option value="ko">한국어</option>
+                    <option value="fr">Français</option>
+                    <option value="de">Deutsch</option>
+                    <option value="es">Español</option>
+                    <option value="it">Italiano</option>
+                    <option value="no">Norsk</option>
+                    <option value="sv">Svenska</option>
+                    <option value="da">Dansk</option>
+                </select>
+            </div>
+
+            <div class="nav-buttons">
+                <button onclick="showPage('upload-page')" id="btn-go-upload">อัปโหลดรูป</button>
+                <button onclick="showPage('about-page')" id="btn-go-about">เกี่ยวกับ</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="upload-page" class="page">
+        <div class="container" style="width:400px;">
+            <h2 id="title-upload" class="section-header">ตรวจสอบความสด</h2>
+            <div class="upload-box">
+                <input type="file" id="image-input" accept="image/*" hidden>
+                <button class="btn-primary" onclick="document.getElementById('image-input').click()" id="btn-upload">อัปโหลดรูปภาพ</button>
+            </div>
+            
+            <div id="result-container" class="result-area" style="display:none;">
+                <canvas id="canvas" style="display:none;"></canvas>
+                <img id="preview-img" src="" alt="Film Preview">
+                <div class="result-details">
+                    <h3 id="res-header">ผลลัพธ์</h3>
+                    <p><strong id="res-rgb-label">ค่าสี RGB:</strong> <span id="res-rgb-val">-</span></p>
+                    <p><strong id="res-fresh-label">ระดับความสด:</strong> <span id="res-fresh-val">-</span></p>
+                    <p><strong id="res-ph-label">ค่า pH:</strong> <span id="res-ph-val">-</span></p>
+                    <p><strong id="res-nutri-label">คุณค่าทางโภชนาการ:</strong> <span id="res-nutri-val">-</span></p>
+                </div>
+            </div>
+            <button class="btn-back" onclick="showPage('menu-page')" id="btn-back-1">กลับหน้าหลัก</button>
+        </div>
+    </section>
+
+    <section id="about-page" class="page">
+        <div class="container">
+            <h2 id="title-about" class="section-header">ข้อมูลเกี่ยวกับโครงงาน</h2>
+            <div class="about-content" id="about-text-content">
+                </div>
+            <button class="btn-back" onclick="showPage('menu-page')" id="btn-back-2">กลับหน้าหลัก</button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

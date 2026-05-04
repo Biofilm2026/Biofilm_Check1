@@ -1,0 +1,168 @@
+:root {
+    --primary-purple: #72418C;
+    --bg-color: #FAF8FF; /* ขาวอมม่วงอ่อน */
+    --text-color: #333;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Prompt', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* ถ้าหน้าอัปโหลดใช้ class เดียวกับหน้าแรก โค้ดนี้จะอัปเดตให้ทั้งคู่ยาวขึ้นครับ */
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px 30px; 
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(114, 65, 140, 0.1);
+    
+    /* --- ปรับความกว้างให้ยาวขึ้น --- */
+    width: 95%;            /* กว้างเกือบเต็มจอในมือถือ */
+    max-width: 850px;      /* ขยายความยาวสุดที่ 950px สำหรับคอมและไอแพด */
+    margin: 40px auto;
+    text-align: center;
+    box-sizing: border-box; 
+}
+
+/* เพิ่มส่วนนี้เพื่อให้ตัวหนังสือหัวข้อปรับขนาดตามหน้าจอด้วย */
+h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem); /* จะเล็กลงในมือถือ และใหญ่ขึ้นในคอมอัตโนมัติ */
+    margin-bottom: 10px;
+    color: var(--primary-purple);
+}
+
+.page {
+    display: none;
+}
+
+.active {
+    display: block;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+h1.main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: var(--primary-purple);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.sub-title {
+    font-size: clamp(0.9rem, 2vw, 1.05rem); /* ปรับขนาดคำอธิบายตามความกว้างหน้าจอ */
+    color: #5D5461;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    white-space: normal;
+}
+.section-header {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--primary-purple);
+    margin-bottom: 30px;
+}
+
+select {
+    appearance: none;               /* เอาลูกศรเดิมที่หน้าตาธรรมดาออก */
+    background-color: white;
+    border: 1px solid #E0D5E8;
+    
+    /* ระยะห่างภายใน: บน-ล่าง 10px, ขวา 30px (ลูกศรขยับมาใกล้), ซ้าย 15px */
+    padding: 10px 30px 10px 15px; 
+    
+    border-radius: 20px;            /* มนกว่าเดิมเพื่อความละมุน */
+    font-family: 'Prompt', sans-serif;
+    color: var(--primary-purple);
+    cursor: pointer;
+    margin-bottom: 30px;
+    
+    /* บีบความกว้างให้สั้นลงเพื่อความ Compact */
+    min-width: 100px;
+    max-width: 150px;               
+    
+    /* ใส่ลูกศรใหม่ที่ดูหรู และวางระยะห่างจากขอบขวา 12px */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2372418C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center; 
+    background-size: 10px;
+    
+    text-align: center;             /* จัดตัวหนังสือให้อยู่กลางช่อง */
+    transition: all 0.3s ease;
+}
+
+select, button {
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: 1px solid var(--primary-purple);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 10px;
+}
+
+select:hover {
+    border-color: var(--primary-purple);
+    box-shadow: 0 5px 15px rgba(114, 65, 140, 0.1);
+}
+
+button {
+    background: var(--primary-purple);
+    color: white;
+}
+
+button:hover {
+    background: white;
+    color: var(--primary-purple);
+}
+
+.btn-back {
+    background: #f0f0f0;
+    color: #666;
+    border: none;
+    margin-top: 30px;
+}
+
+.upload-box {
+    margin-bottom: 20px;
+}
+
+#preview-img {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.result-area {
+    background: #f9f4ff;
+    padding: 20px;
+    border-radius: 15px;
+    border-left: 5px solid var(--primary-purple);
+    text-align: left;
+}
+
+.about-content {
+    text-align: left;
+    line-height: 1.8;
+}
+
+.about-item {
+    margin-bottom: 20px;
+}
+
+.about-item h4 {
+    color: var(--primary-purple);
+    margin-bottom: 5px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
